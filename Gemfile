@@ -46,7 +46,7 @@ group :development, :test do
   # Run against this stable release
   gem "rspec-rails", "~> 8.0.0"
   # Rails integration for factory_bot
-  gem "factory_bot_rails", "~> 6.4" # Check GitHub for the latest version
+  gem "factory_bot_rails", "~> 6.5" # Check GitHub for the latest version
   # Optional: for generating fake data like names, emails, etc.
   gem "faker"
   gem "shoulda-matchers", "~> 7.0"
