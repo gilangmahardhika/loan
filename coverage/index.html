@@ -14,7 +14,7 @@
       <img src="./assets/0.12.3/loading.gif" alt="loading"/>
     </div>
     <div id="wrapper" class="hide">
-      <div class="timestamp">Generated <abbr class="timeago" title="2026-04-01T13:37:46+07:00">2026-04-01T13:37:46+07:00</abbr></div>
+      <div class="timestamp">Generated <abbr class="timeago" title="2026-04-01T13:51:44+07:00">2026-04-01T13:51:44+07:00</abbr></div>
       <ul class="group_tabs"></ul>
 
       <div id="content">
@@ -30,7 +30,7 @@
      covered at
      <span class="covered_strength">
        <span class="green">
-         1.88
+         1.87
        </span>
     </span> hits/line
     )
@@ -43,8 +43,8 @@
   </div>
 
   <div class="t-line-summary">
-    <b>206</b> relevant lines,
-    <span class="green"><b>206</b> lines covered</span> and
+    <b>207</b> relevant lines,
+    <span class="green"><b>207</b> lines covered</span> and
     <span class="red"><b>0</b> lines missed. </span>
     (<span class="green">
   100.0%
@@ -84,9 +84,9 @@
           <tr class="t-file">
             <td class="strong t-file__name"><a href="#18a8abc627a03f5c6ef1b81d677059ca3f50ecfc" class="src_link" title="app/controllers/application_controller.rb">app/controllers/application_controller.rb</a></td>
             <td class="green strong cell--number t-file__coverage">100.00 %</td>
-            <td class="cell--number">4</td>
-            <td class="cell--number">2</td>
-            <td class="cell--number">2</td>
+            <td class="cell--number">5</td>
+            <td class="cell--number">3</td>
+            <td class="cell--number">3</td>
             <td class="cell--number">0</td>
             <td class="cell--number">1.00</td>
             
@@ -461,7 +461,7 @@
 
             
 
-            <code class="ruby">            render json: approval_response, status: :ok</code>
+            <code class="ruby">            render json: approval_response(&quot;approved&quot;), status: :ok</code>
           </li>
         </div>
       
@@ -604,7 +604,7 @@
 
             
 
-            <code class="ruby">            render json: approval_response, status: :ok</code>
+            <code class="ruby">            render json: approval_response(&quot;rejected&quot;), status: :ok</code>
           </li>
         </div>
       
@@ -923,7 +923,7 @@
 
             
 
-            <code class="ruby">      def approval_response</code>
+            <code class="ruby">      def approval_response(action)</code>
           </li>
         </div>
       
@@ -934,7 +934,7 @@
 
             
 
-            <code class="ruby">        { user_id: @loan.user_id, loans: [ @loan ] }</code>
+            <code class="ruby">        { user_id: @loan.user_id, police_number: @loan.police_number, message: &quot;Loan #{action} successfully&quot; }</code>
           </li>
         </div>
       
@@ -1045,8 +1045,8 @@
     
 
     <div class="t-line-summary">
-      <b>2</b> relevant lines.
-      <span class="green"><b>2</b> lines covered</span> and
+      <b>3</b> relevant lines.
+      <span class="green"><b>3</b> lines covered</span> and
       <span class="red"><b>0</b> lines missed.</span>
     </div>
 
@@ -1091,7 +1091,18 @@
         </div>
       
         <div>
-          <li class="never" data-hits="" data-linenumber="4">
+          <li class="covered" data-hits="1" data-linenumber="4">
+            <span class="hits">1</span>
+            
+
+            
+
+            <code class="ruby">  skip_before_action :verify_authenticity_token</code>
+          </li>
+        </div>
+      
+        <div>
+          <li class="never" data-hits="" data-linenumber="5">
             
             
 

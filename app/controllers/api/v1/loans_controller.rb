@@ -18,7 +18,7 @@ module Api
         if @loan.present?
           begin
             @loan = LoanApprovalService.new(@loan).approve
-            render json: approval_response, status: :ok
+            render json: approval_response("approved"), status: :ok
           rescue LoanApprovalService::LoanAlreadyApprovedError => e
             render json: error_response("loan_already_approved", e.message), status: :unprocessable_entity
           end
@@ -31,7 +31,7 @@ module Api
         if @loan.present?
           begin
             @loan = LoanApprovalService.new(@loan).reject
-            render json: approval_response, status: :ok
+            render json: approval_response("rejected"), status: :ok
           rescue LoanApprovalService::LoanAlreadyApprovedError => e
             render json: error_response("loan_already_approved", e.message), status: :unprocessable_entity
           rescue LoanApprovalService::LoanAlreadyRejectedError => e
@@ -60,8 +60,8 @@ module Api
         { user_id: loan.user_id, loans: [ loan.attributes.merge("status" => "submitted") ] }
       end
 
-      def approval_response
-        { user_id: @loan.user_id, loans: [ @loan ] }
+      def approval_response(action)
+        { user_id: @loan.user_id, police_number: @loan.police_number, message: "Loan #{action} successfully" }
       end
 
       def error_response(error, error_description)
