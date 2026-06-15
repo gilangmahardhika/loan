@@ -49,7 +49,7 @@ group :development, :test do
   gem "factory_bot_rails", "~> 6.4" # Check GitHub for the latest version
   # Optional: for generating fake data like names, emails, etc.
   gem "faker"
-  gem "shoulda-matchers", "~> 7.0"
+  gem "shoulda-matchers", "~> 8.0"
   gem "simplecov", require: false
 end
 
